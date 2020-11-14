@@ -26,3 +26,9 @@ This poster is used to draw images on the screen. This class has three extra var
 * `sourceUrls: string[]` In this case, the sourceUrl is an array of strings instead of a single string. This allows to select a random poster from a set of images (see the `preLoad` function as well). 
 * `shouldUseBaseUrl: boolean` Unfortunately, the new TVPC Poster script still requires some legacy PHP code. This code needs to be accessed here, so the baseUrl of the back-end should be left out in some cases. By default, this variable is `true`, because only the hardcoded initialization and crash poster have a locally stored image.
 * `image: Image` The `preLoad` function stores the image here, so it can be accessed in the `draw` function.
+
+# PhotoPoster
+This poster is used to draw posters on the screen. Even though its functionality looks really similar to the Image poster, it has a different method of getting its images and it has its own layout, so therefore it is its own class.
+
+This poster has similar variables to the ImagePoster, but it also has a `posterNr` variable. This number is used to distinguish between different ImagePosters. Each ImagePoster has its own set of albums from where photos should be taken. The front-end cannot select any albums or images, because that would allow a malicious user to gain access to all photo albums. This number is equal to the index of this poster in the list of all posters.
+
